@@ -55,6 +55,7 @@ main,.nav,.socials,.toast{position:relative;z-index:1}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;cursor:crosshair}
+.hero.ship-hover{cursor:pointer}
 .hero a,.hero button{cursor:pointer}
 .hero-copy{position:absolute;left:clamp(24px,7vw,110px);top:50%;transform:translateY(-50%);max-width:560px;z-index:2;pointer-events:none}
 .hero-copy>*{pointer-events:auto}
@@ -97,6 +98,8 @@ main,.nav,.socials,.toast{position:relative;z-index:1}
 .bio p{margin:0 0 20px;font-size:17.5px;line-height:1.8;color:var(--text-2)}
 .bio p:last-child{margin-bottom:0}
 .bio strong{color:#fff;font-weight:600}
+.bio .inline-link{color:var(--cyan-soft);text-decoration:underline;text-decoration-color:rgba(165,243,252,.45);text-underline-offset:3px;transition:text-decoration-color .2s}
+.bio .inline-link:hover{text-decoration-color:currentColor}
 .bio .greet{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,3.4vw,42px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:0 0 22px;color:#fff}
 .bio .offclock{color:var(--muted);font-size:15.5px}
 .todo{display:block;padding:14px 18px;border-radius:14px;border:1px dashed rgba(165,243,252,.45);background:rgba(34,211,238,.05);color:var(--cyan-soft) !important;font-size:15px !important;font-style:italic}
@@ -163,9 +166,14 @@ main,.nav,.socials,.toast{position:relative;z-index:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 
 /* Hyperspace route */
-.warp-track{position:relative;height:500vh;margin-top:10px}
+.warp-track{position:relative;margin-top:10px}
 #warp{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-.warp-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.warp-stage{position:relative;height:100vh;height:100svh;min-height:620px;max-height:980px;overflow:hidden}
+.s-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.s-nav .s-toggle{margin-top:0}
+.s-next{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:#06070f;background:var(--sc);border:0;cursor:pointer;box-shadow:0 0 22px -6px var(--sc);transition:transform .2s,box-shadow .2s}
+.s-next:hover{transform:translateX(2px);box-shadow:0 0 28px -4px var(--sc)}
+.s-next svg{width:16px;height:16px}
 #warp{position:absolute;inset:0;width:100%;height:100%;display:block}
 .warp-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 35%,rgba(2,3,10,.85) 100%);opacity:.55;transition:opacity .2s}
 .warp-flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#fff 0%,rgba(200,235,255,.9) 25%,rgba(140,180,255,.35) 60%,transparent 85%);opacity:0;mix-blend-mode:screen}
@@ -218,6 +226,8 @@ main,.nav,.socials,.toast{position:relative;z-index:1}
 .poster-hint{position:absolute;right:16px;bottom:16px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:rgba(8,10,26,.78);border:1px solid rgba(255,255,255,.14);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
 .poster-open:hover .poster-hint,.poster-open:focus-visible .poster-hint{opacity:1;transform:none}
 .poster-dlg{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(3,4,12,.94);color:var(--text)}
+.explainer-dlg iframe{position:absolute;inset:64px 24px 24px;width:calc(100% - 48px);height:calc(100% - 88px);border:0;border-radius:16px;background:transparent}
+@media (max-width:860px){.explainer-dlg iframe{inset:68px 6px 6px;width:calc(100% - 12px);height:calc(100% - 74px)}}
 .poster-dlg::backdrop{background:rgba(3,4,12,.6)}
 .poster-scroll{width:100%;height:100%;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:64px 24px 48px;box-sizing:border-box}
 .poster-scroll img{width:min(100%,1700px);height:auto;cursor:zoom-in;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
@@ -406,7 +416,6 @@ footer a:hover{color:#fff}
       <a class="btn btn-ghost" data-link="resume" href="#">Résumé</a>
     </div>
   </div>
-  <p class="hint">*move your cursor to steer the ship, click to give it a spin</p>
   <a class="scroll-cue" href="#about" aria-label="Scroll to About"><i aria-hidden="true"></i></a>
 </section>
 
@@ -416,11 +425,10 @@ footer a:hover{color:#fff}
     <div class="sec-head reveal"><span class="kicker">About</span><h2 class="h2">A little about me</h2></div>
     <div class="about-grid">
       <article class="panel bio reveal">
-        <h3 class="greet">Hello, I'm Yash.</h3>
         <p>A software engineer and Computer Science senior at Cornell, minoring in Data Science and AI, with internships at <strong>Amazon</strong> and <strong>Meta</strong> and a year and a half of NLP research behind me.</p>
         <p>I build scalable software that solves everyday problems, using algorithms and clear visualizations to correct the misconceptions we carry through our lives.</p>
         <p>Currently, I'm finishing my final semester and graduating in December 2026.</p>
-        <p>In my free time, I like watching sports, especially soccer and football, and diving into space shows and games like Star Wars and Halo. I also almost always have music playing, and you can tune into a few of my favorite artists a little further down.</p>
+        <p>In my free time, I like watching sports, especially soccer and football, and diving into space shows and games like Star Wars and Halo. I also almost always have music playing, and you can <a class="inline-link" href="#music">tune into a few of my favorite artists</a> a little further down.</p>
       </article>
 
     </div>
@@ -522,7 +530,6 @@ footer a:hover{color:#fff}
         <button data-i="3" style="--sc:#a5f3fc"><span>Meta</span><i></i></button>
         <button data-i="4" style="--sc:#fde68a"><span>Next</span><i></i></button>
       </nav>
-      <div class="warp-hint" id="warp-hint" aria-hidden="true">Scroll to jump <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></div>
     </div>
   </div>
 </section>
@@ -539,7 +546,7 @@ footer a:hover{color:#fff}
         </div>
         <div class="proj-links">
           <a class="btn btn-ghost" href="https://github.com/yash-chatha/OCaml-Trader" target="_blank" rel="noopener">View the code <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost" href="projects/ocaml-trader.html" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" id="ocaml-full" href="projects/ocaml-trader.html" aria-haspopup="dialog">Open full screen <span aria-hidden="true">⤢</span></a>
         </div>
       </div>
       <div class="proj-embed">
@@ -565,6 +572,10 @@ footer a:hover{color:#fff}
         </button>
       </div>
     </article>
+    <dialog class="poster-dlg explainer-dlg" id="ocaml-dlg" aria-label="OCaml Trader explainer, full screen">
+      <button class="poster-close" type="button" aria-label="Close the full-screen explainer">✕</button>
+      <iframe title="Interactive explainer: the life of a trade in OCaml Trader (full screen)" data-src="projects/ocaml-trader.html"></iframe>
+    </dialog>
     <dialog class="poster-dlg" id="poster-dlg" aria-label="GAT poster, full size">
       <button class="poster-close" type="button" aria-label="Close the poster">✕</button>
       <div class="poster-scroll"><img data-src="projects/media/gat-poster-large.jpg" width="3000" height="2000" alt="Poster: Don't Trust All Your Neighbors! Analyzing Graph Attention Networks. CS 4782 Deep Learning, Cornell University, Spring 2026, by Yash Chatha, Jerry Ji and Leon Huang. It covers the baseline reproduction (Cora 83.22% against the paper's 83.0%, CiteSeer 70.94% against 72.5%), the model and training setup, accuracy as training labels shrink, TinyGAT distillation, how often the model is confidently wrong, conclusions and future work."></div>
@@ -581,6 +592,14 @@ footer a:hover{color:#fff}
       dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
       dlg.addEventListener('close', () => open.focus());
     })();
+    (function () {
+      const dlg = document.getElementById('ocaml-dlg'), open = document.getElementById('ocaml-full');
+      if (!dlg || !open || !dlg.showModal) return;
+      const fr = dlg.querySelector('iframe');
+      open.addEventListener('click', e => { e.preventDefault(); if (!fr.src) fr.src = fr.dataset.src; dlg.showModal(); });
+      dlg.querySelector('.poster-close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('close', () => open.focus());
+    })();
     </script>
   </div>
 </section>
@@ -589,7 +608,7 @@ footer a:hover{color:#fff}
 <section class="section" id="music" aria-labelledby="music-title">
   <div class="wrap">
     <div class="sec-head reveal"><span class="kicker">On repeat</span><h2 class="h2" id="music-title">Tuning in from deep space</h2>
-      <p class="music-lede">The artists I keep coming back to, broadcasting from somewhere out there. Drag the dial or pick a station, and the dish will lock onto the signal.</p>
+      <p class="music-lede">The artists I keep coming back to, broadcasting from somewhere out there. Drag the dial or tap a frequency, and the dish will lock onto the nearest artist.</p>
     </div>
   </div>
   <div class="radio-stage reveal" id="radio-stage">
@@ -1083,6 +1102,7 @@ for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + 0.13; const p = 
 spinner.add(new THREE.Mesh(new THREE.LatheGeometry([[0, -0.44], [0.32, -0.44], [0.56, -0.38], [0.64, -0.31], [0.66, -0.28]].map(p => new THREE.Vector2(p[0], p[1])), 120), darkMetal));
 const engineRing = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.03, 14, 120), new THREE.MeshBasicMaterial({ color: new THREE.Color('#22d3ee').multiplyScalar(1.6) })); engineRing.rotation.x = Math.PI / 2; engineRing.position.y = -0.43; spinner.add(engineRing);
 const lens = new THREE.Mesh(new THREE.CircleGeometry(0.3, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color('#a5f3fc').multiplyScalar(1.1) })); lens.rotation.x = Math.PI / 2; lens.position.y = -0.445; spinner.add(lens);
+const ENGINE_C = engineRing.material.color.clone(), LENS_C = lens.material.color.clone();
 const chrome = new THREE.MeshPhysicalMaterial({ color: '#c9ccda', metalness: 1, roughness: 0.15, clearcoat: 1 });
 const collar = new THREE.Mesh(new THREE.TorusGeometry(0.745, 0.045, 20, 160), chrome); collar.rotation.x = Math.PI / 2; collar.position.y = 0.41; ship.add(collar);
 const dome = new THREE.Mesh(new THREE.SphereGeometry(0.72, 96, 48, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: '#e6f7ff', metalness: 0, roughness: 0.03, transmission: 1, thickness: 0.35, ior: 1.42, clearcoat: 1, clearcoatRoughness: 0.03, attenuationColor: new THREE.Color('#b9e6ff'), attenuationDistance: 3, envMapIntensity: 1.6 }));
@@ -1169,8 +1189,22 @@ ship.position.copy(base); ship.rotation.x = 0.22;
 
 /* ================= Interaction ================= */
 const mouse = new THREE.Vector2(), target = new THREE.Vector2(); let lastMove = performance.now(); let roll = 0, rollT = -1;
-addEventListener('pointermove', e => { target.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); lastMove = performance.now(); }, { passive: true });
-hero.addEventListener('click', e => { if (e.target.closest('a,button')) return; if (rollT < 0 && !reduce) rollT = 0; });
+// Signifiers: the saucer shows it can be touched (pointer cursor + glow on hover, a little wobble when idle)
+const ptr = { x: -1e4, y: -1e4 }, shipScr = new THREE.Vector3(); let shipHover = false, hoverK = 0, tiltZ = 0;
+function overShip(x, y) {
+  if (!ship.visible) return false;
+  shipScr.copy(ship.position).project(camera);
+  const cx = (shipScr.x + 1) / 2 * innerWidth, cy = (1 - shipScr.y) / 2 * innerHeight;
+  shipScr.copy(ship.position).x += ship.scale.x; shipScr.project(camera);
+  const u = Math.abs((shipScr.x + 1) / 2 * innerWidth - cx);                 // px per ship unit, with perspective
+  if (PERF) window.__ship = { cx, cy, u };
+  const bx = (x - cx) / (2.25 * u), by = (y - cy) / (0.7 * u);          // hull and rim
+  const dx = (x - cx) / (0.85 * u), dy = (y - (cy - 0.75 * u)) / (0.85 * u); // dome and pilot
+  return bx * bx + by * by < 1 || dx * dx + dy * dy < 1;
+}
+addEventListener('pointermove', e => { target.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); ptr.x = e.clientX; ptr.y = e.clientY; lastMove = performance.now(); }, { passive: true });
+hero.addEventListener('pointerleave', () => { ptr.x = ptr.y = -1e4; });
+hero.addEventListener('click', e => { if (e.target.closest('a,button')) return; if (!overShip(e.clientX, e.clientY)) return; if (rollT < 0 && !reduce) rollT = 0; });
 
 /* ================= Animate ================= */
 const clock = new THREE.Clock(); const prev = ship.position.clone(); const vel = new THREE.Vector2(); let beamI = 0.35;
@@ -1226,14 +1260,24 @@ function frame() {
     prev.copy(ship.position);
     if (rollT >= 0) { rollT += dt / 1.3; const e = rollT >= 1 ? 1 : 1 - Math.pow(1 - rollT, 3); roll = e * Math.PI * 2; if (rollT >= 1) { rollT = -1; roll = 0; } }
     const clamp = THREE.MathUtils.clamp, tilt = ease(0.02);
-    ship.rotation.z += (clamp(-vel.x * 0.16, -0.38, 0.38) - mouse.x * 0.1 - ship.rotation.z) * tilt;
+    // Hover: pointer cursor and a brighter glow; idle: a small wobble every few seconds
+    const hov = ptr.x > -1e3 && !document.querySelector('#home a:hover, #home button:hover') && overShip(ptr.x, ptr.y);
+    if (hov !== shipHover) { shipHover = hov; hero.classList.toggle('ship-hover', hov); }
+    hoverK += ((shipHover ? 1 : 0) - hoverK) * ease(0.002);
+    const sinceMove = (performance.now() - lastMove) / 1000;
+    let wob = 0;
+    if (!reduce && !shipHover && rollT < 0 && sinceMove > 2.5) { const c = (sinceMove - 2.5) % 4; if (c < 1.1) wob = Math.sin(c * 17) * 0.075 * Math.sin(c / 1.1 * Math.PI); }
+    tiltZ += (clamp(-vel.x * 0.16, -0.38, 0.38) - mouse.x * 0.1 - tiltZ) * tilt;
+    ship.rotation.z = tiltZ + wob;
+    ship.scale.setScalar(shipScale * (1 + hoverK * 0.045));
     ship.rotation.x += (clamp(0.22 - mouse.y * 0.18 + (vel.y - sScroll * 0) * 0.04 + clamp(sVel * 0.0004, -0.25, 0.25), -0.2, 0.55) - ship.rotation.x) * tilt;
     ship.rotation.y = roll;
     spinner.rotation.y += dt * (reduce ? 0 : 0.35);
     head.rotation.y += (mouse.x * 0.75 - head.rotation.y) * ease(0.002);
     head.rotation.x += (-mouse.y * 0.4 + (reduce ? 0 : Math.sin(t * 5.97) * 0.05) - head.rotation.x) * ease(0.001);
     head.rotation.z = reduce ? 0 : Math.sin(t * 2.98) * 0.04;
-    for (const L of rimLights) { const k = 0.35 + 0.65 * Math.max(0, Math.sin(t * 3.2 - L.i * 0.45)); L.m.material.color.copy(L.base).multiplyScalar(0.6 + k * 1.9); }
+    for (const L of rimLights) { const k = 0.35 + 0.65 * Math.max(0, Math.sin(t * 3.2 - L.i * 0.45)); L.m.material.color.copy(L.base).multiplyScalar((0.6 + k * 1.9) * (1 + hoverK * 1.1)); }
+    engineRing.material.color.copy(ENGINE_C).multiplyScalar(1 + hoverK * 1.4); lens.material.color.copy(LENS_C).multiplyScalar(1 + hoverK * 1.2);
     beacon.material.color.setRGB(1, 0.54, 0.4).multiplyScalar(Math.sin(t * 4) > 0.6 ? 3.2 : 0.4);
     const idle = performance.now() - lastMove > 900;
     beamI += ((idle ? 1 : 0.35) - beamI) * ease(0.1); beamMat.uniforms.uI.value = beamI; beamMat.uniforms.uTime.value = t; pMat.opacity = 0.15 + beamI * 0.7;
@@ -1604,6 +1648,10 @@ frame();
     (function step(now) { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); freq = from + (f - from) * e; dial.value = freq; onFreq(); if (p < 1) anim = requestAnimationFrame(step); })(t0);
   }
   dial.addEventListener('input', () => { cancelAnimationFrame(anim); freq = +dial.value; onFreq(); });
+  // Gravity: letting go of the dial pulls it onto the nearest station
+  let dragging = false;
+  dial.addEventListener('pointerdown', () => { dragging = true; });
+  addEventListener('pointerup', () => { if (!dragging) return; dragging = false; let near = STATIONS[0]; STATIONS.forEach(S => { if (Math.abs(S.f - freq) < Math.abs(near.f - freq)) near = S; }); if (Math.abs(near.f - freq) > 0.05) tuneTo(near.f); });
   document.getElementById('seek').addEventListener('click', () => {
     const next = STATIONS.find(S => S.f > freq + 0.2) || STATIONS[0]; tuneTo(next.f);
   });
@@ -1738,23 +1786,40 @@ frame();
   const track = document.getElementById('warp-track'), stage = document.getElementById('warp-stage'), cv = document.getElementById('warp');
   if (!track) return;
   const stopsEl = Array.from(document.querySelectorAll('#stops .stop')), railBtns = Array.from(document.querySelectorAll('#rail button'));
-  const flash = document.getElementById('warp-flash'), vig = document.getElementById('warp-vig'), hint = document.getElementById('warp-hint');
-  const N = stopsEl.length;
-  track.style.height = (N * 100) + 'vh';
+  const flash = document.getElementById('warp-flash'), vig = document.getElementById('warp-vig');
+  const N = stopsEl.length, names = railBtns.map(b => b.textContent.trim());
 
-  // Details toggles + rail
+  // The page scrolls normally; the visitor chooses when to jump (Next button on each card, or the rail)
+  let cur = 0, jump = null, pending = -1, cardStop = -1, animated = true, refocus = false;
+  const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+  function showCard(k) {
+    if (k === cardStop) return; cardStop = k;
+    stopsEl.forEach((li, j) => { li.classList.toggle('on', j === k); li.inert = j !== k; });
+    const at = k < 0 ? (jump ? jump.to : cur) : k;
+    if (k >= 0 && refocus) { refocus = false; const f = stopsEl[k].querySelector('.s-next'); if (f) f.focus({ preventScroll: true }); }
+    railBtns.forEach((b, j) => { b.classList.toggle('on', j === at); b.classList.toggle('done', j < at); if (j === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  }
+  function go(k) {
+    k = Math.max(0, Math.min(N - 1, k));
+    if (jump) { pending = k; return; }
+    if (k === cur) return;
+    if (reduce || !animated) { cur = k; showCard(k); return; }
+    jump = { from: cur, to: k, s: 0 }; showCard(-1);
+  }
   stopsEl.forEach((li, i) => {
-    const b = li.querySelector('.s-toggle'), body = li.querySelector('.s-body'); if (!b) return;
-    body.id = 'stop-body-' + i; b.setAttribute('aria-controls', body.id);
-    b.addEventListener('click', () => { const o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+    const b = li.querySelector('.s-toggle'), body = li.querySelector('.s-body');
+    const nav = document.createElement('div'); nav.className = 's-nav';
+    if (b) { body.id = 'stop-body-' + i; b.setAttribute('aria-controls', body.id); b.addEventListener('click', () => { const o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); }); li.insertBefore(nav, b); nav.appendChild(b); }
+    else li.appendChild(nav);
+    const nx = document.createElement('button'); nx.type = 'button'; nx.className = 's-next';
+    nx.innerHTML = (i < N - 1 ? 'Jump to ' + names[i + 1] : 'Back to ' + names[0]) + ' ' + ARROW;
+    nx.addEventListener('click', () => { refocus = true; go(i < N - 1 ? i + 1 : 0); }); nav.appendChild(nx);
   });
-  railBtns.forEach(b => b.addEventListener('click', () => {
-    const i = +b.dataset.i, top = track.getBoundingClientRect().top + scrollY;
-    window.scrollTo({ top: top + i * innerHeight + 2, behavior: reduce ? 'auto' : 'smooth' });
-  }));
+  railBtns.forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
+  showCard(0);
 
   let rr;
-  try { rr = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { stopsEl[0].classList.add('on'); return; }
+  try { rr = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { animated = false; return; }
   probe(rr, 'warp'); rr.setPixelRatio(Q.pr); rr.outputColorSpace = THREE.SRGBColorSpace; rr.toneMapping = THREE.ACESFilmicToneMapping; rr.toneMappingExposure = 1.1;
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 2, 0.1, 900);
   const camBase = new THREE.Vector3(0, 1.9, 6.4), lookAt = new THREE.Vector3(0, -0.15, -6); let shipX = 0.9, shipY = 0;
@@ -1917,29 +1982,23 @@ frame();
   let visible = false; new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }, { threshold: 0 }).observe(stage);
 
   /* ---------- Animate ---------- */
-  const clk = new THREE.Clock(); let sp = 0, curStop = -1, cardStop = -1, warpS = 0;
-  const HOLD = 0.62;
-  function stopState() {
-    const r = track.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
-    const p = Math.min(N - 1, Math.max(0, (-r.top) / span * (N - 1)));
-    return p;
-  }
+  const clk = new THREE.Clock(), JUMP_S = 1.7;
   precompile(rr, sc, cam).then(() => warmUp('warp', sc, () => rr.render(sc, cam), () => visible));
   (function loop() {
     requestAnimationFrame(loop);
     if (!visible || document.hidden) { clk.getDelta(); return; }
     const tL = PERF ? performance.now() : 0;
     const dt = Math.min(clk.getDelta(), 0.05), t = clk.elapsedTime;
-    const target = stopState(); sp += (target - sp) * (reduce ? 1 : 1 - Math.pow(0.0008, dt));
-    let i = Math.floor(sp), f = sp - i; if (i >= N - 1) { i = N - 1; f = 0; }
-    const inWarp = f > HOLD, w = inWarp ? (f - HOLD) / (1 - HOLD) : 0;           // 0..1 through the jump
-    const warp = reduce ? 0 : Math.sin(Math.min(1, w) * Math.PI);                  // streak intensity, peaks mid-jump
-    const stopNow = w > 0.5 ? i + 1 : i;
+    // A jump runs on its own clock once the visitor asks for it; scrolling never drives it
+    let inWarp = false, w = 0, stopNow = cur;
+    if (jump) {
+      jump.s += dt / JUMP_S; w = Math.min(1, jump.s); inWarp = true; stopNow = w > 0.5 ? jump.to : jump.from;
+      if (jump.s >= 1) { cur = jump.to; jump = null; inWarp = false; w = 0; stopNow = cur; if (pending >= 0) { const p = pending; pending = -1; go(p); } }
+    }
+    const warp = reduce ? 0 : Math.sin(w * Math.PI);                                // streak intensity, peaks mid-jump
     setWorld(stopNow);
-    // Cards: visible while holding, and fade back in at the end of a jump
-    const wantCard = !inWarp ? i : (w > 0.88 ? i + 1 : -1);
-    if (wantCard !== cardStop) { cardStop = wantCard; stopsEl.forEach((li, k) => li.classList.toggle('on', k === cardStop)); railBtns.forEach((b, k) => { b.classList.toggle('on', k === Math.max(0, cardStop < 0 ? stopNow : cardStop)); b.classList.toggle('done', k < (cardStop < 0 ? stopNow : cardStop)); }); }
-    hint.style.opacity = sp < 0.3 ? 1 : 0;
+    // Cards: hidden during the jump, fading back in just before it lands
+    showCard(!inWarp ? cur : (w > 0.88 ? jump.to : -1));
 
     // World placement: rush past on the way out, arrive from the distance on the way in
     const Wd = WORLDS[stopNow]; const ease3 = x => x * x * (3 - 2 * x);
