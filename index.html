@@ -1812,7 +1812,7 @@ frame();
     if (b) { body.id = 'stop-body-' + i; b.setAttribute('aria-controls', body.id); b.addEventListener('click', () => { const o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); }); li.insertBefore(nav, b); nav.appendChild(b); }
     else li.appendChild(nav);
     const nx = document.createElement('button'); nx.type = 'button'; nx.className = 's-next';
-    nx.innerHTML = (i < N - 1 ? 'Jump to ' + names[i + 1] : 'Back to ' + names[0]) + ' ' + ARROW;
+    nx.innerHTML = (i < N - 1 ? 'Jump to ' + (i + 1 === N - 1 ? 'what\'s next' : names[i + 1]) : 'Back to ' + names[0]) + ' ' + ARROW;
     nx.addEventListener('click', () => { refocus = true; go(i < N - 1 ? i + 1 : 0); }); nav.appendChild(nx);
   });
   railBtns.forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
