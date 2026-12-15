@@ -324,10 +324,11 @@ main,.nav,.socials,.toast{position:relative;z-index:1}
 .globe-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
 .globe-stage{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin:0 auto;cursor:grab;touch-action:pan-y}
 .globe-stage.dragging{cursor:grabbing}
+.globe-stage.on-place{cursor:pointer}
 #globe{width:100%;height:100%;display:block}
 .g-label{position:absolute;left:0;top:0;transform:translate(-50%,-160%);font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.01em;white-space:nowrap;color:rgba(226,232,255,.82);text-shadow:0 0 6px rgba(2,3,10,.95),0 1px 2px rgba(2,3,10,.95);pointer-events:none;transition:opacity .3s,color .3s}
 .g-label.home{color:#ffc1ab}
-.g-label.on{color:#fff;font-weight:700}
+.g-label.on,.g-label.hov{color:#fff;font-weight:700}
 .globe-hint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:500;color:var(--text-2);pointer-events:none;transition:opacity .6s}
 .globe-hint svg{width:18px;height:18px;flex:none;animation:nudge 2.4s ease-in-out infinite}
 .globe-stage.dragged .globe-hint{opacity:0}
@@ -443,11 +444,11 @@ footer a:hover{color:#fff}
         <div class="globe-stage" id="globe-stage">
           <canvas id="globe" role="img" aria-label="A 3D globe with pins on places I have been: San Francisco, Irvine, Seattle, New York City, Boston, Orlando, Albuquerque, Ithaca, Anchorage, Denali, Maui, Vancouver, Banff, Toronto, Montreal, Puerto Rico, the United Kingdom, Germany, the Czech Republic and Hungary, with arcs to each from my home base in Chandler, Arizona."></canvas>
           <div id="globe-labels" aria-hidden="true"></div>
-          <p class="globe-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>Click and drag the globe to spin it</p>
+          <p class="globe-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>Drag to spin, or click a place</p>
         </div>
         <div class="globe-side">
           <h3 id="places-title">Places I've been</h3>
-          <p>Drag the globe to spin it, or pick a place below and it will fly there. The arcs start from Chandler, Arizona, my home base.</p>
+          <p>Drag the globe to spin it, or click a place on the globe or in the list below and it will fly there. The arcs start from Chandler, Arizona, my home base.</p>
           <div class="place-groups" id="place-list">
             <div class="pg"><span class="pg-title">Home base</span><div class="pg-row"><button class="place-btn home" data-i="0" aria-pressed="false"><span class="pin home"></span>Chandler, Arizona</button></div></div>
             <div class="pg"><span class="pg-title">United States</span><div class="pg-row"><button class="place-btn" data-i="20" aria-pressed="false"><span class="pin"></span>San Francisco</button><button class="place-btn" data-i="1" aria-pressed="false"><span class="pin"></span>Irvine</button><button class="place-btn" data-i="2" aria-pressed="false"><span class="pin"></span>Seattle</button><button class="place-btn" data-i="3" aria-pressed="false"><span class="pin"></span>New York City</button><button class="place-btn" data-i="4" aria-pressed="false"><span class="pin"></span>Boston</button><button class="place-btn" data-i="5" aria-pressed="false"><span class="pin"></span>Orlando</button><button class="place-btn" data-i="6" aria-pressed="false"><span class="pin"></span>Albuquerque</button><button class="place-btn" data-i="7" aria-pressed="false"><span class="pin"></span>Ithaca</button><button class="place-btn" data-i="18" aria-pressed="false"><span class="pin"></span>Anchorage</button><button class="place-btn" data-i="19" aria-pressed="false"><span class="pin"></span>Denali</button><button class="place-btn" data-i="17" aria-pressed="false"><span class="pin"></span>Maui</button></div></div>
@@ -1369,14 +1370,14 @@ frame();
     { name: 'Denali', lat: 63.73, lon: -148.92 },
     { name: 'San Francisco', lat: 37.77, lon: -122.42 }
   ];
-  const ringGeo = new THREE.RingGeometry(0.026, 0.034, 48);
+  // Markers: small flat dots on the surface; a thin ring appears only on hover or selection
+  const ringGeo = new THREE.RingGeometry(0.03, 0.037, 48);
   places.forEach(p => {
     const col = new THREE.Color(p.home ? '#ff8a65' : '#22d3ee');
-    p.pos = toVec(p.lat, p.lon, R * 1.004);
-    const dot = new THREE.Mesh(new THREE.SphereGeometry(p.home ? 0.03 : 0.024, 20, 14), new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(1.4) })); dot.position.copy(p.pos); globe.add(dot);
-    const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, side: THREE.DoubleSide, depthWrite: false })); ring.position.copy(p.pos); ring.lookAt(p.pos.clone().multiplyScalar(2)); globe.add(ring); p.ring = ring;
-    const spike = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.16, 6), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.7 }));
-    spike.position.copy(p.pos.clone().normalize().multiplyScalar(R + 0.08)); spike.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p.pos.clone().normalize()); globe.add(spike);
+    p.pos = toVec(p.lat, p.lon, R * 1.003);
+    const out = p.pos.clone().multiplyScalar(2);
+    const dot = new THREE.Mesh(new THREE.CircleGeometry(p.home ? 0.019 : 0.015, 24), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })); dot.position.copy(p.pos); dot.lookAt(out); globe.add(dot); p.dot = dot;
+    const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false })); ring.position.copy(p.pos); ring.lookAt(out); ring.visible = false; globe.add(ring); p.ring = ring;
     const el = document.createElement('span'); el.className = 'g-label' + (p.home ? ' home' : ''); el.textContent = p.name; labelsEl.appendChild(el); p.el = el;
   });
 
@@ -1403,12 +1404,30 @@ frame();
   const endDrag = () => { dragging = null; stage.classList.remove('dragging'); lastInteract = performance.now(); };
   stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
   const btns = Array.from(document.querySelectorAll('.place-btn'));
-  btns.forEach(b => b.addEventListener('click', () => {
-    const p = places[+b.dataset.i]; const f = faceAngles(p);
+  function selectPlace(p) {
+    const f = faceAngles(p);
     let dy = f.y - tgt.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); tgt.y += dy; tgt.x = f.x;
     idle = false; lastInteract = performance.now() + 2500;
-    btns.forEach(x => x.setAttribute('aria-pressed', x === b)); places.forEach(q => { q.on = q === p; q.el.classList.toggle('on', q.on); });
-  }));
+    btns.forEach(x => x.setAttribute('aria-pressed', places[+x.dataset.i] === p)); places.forEach(q => { q.on = q === p; q.el.classList.toggle('on', q.on); });
+  }
+  btns.forEach(b => b.addEventListener('click', () => selectPlace(places[+b.dataset.i])));
+  // Clicking a dot or its name on the globe selects that place (a drag still spins the globe)
+  let hover = null, downAt = null;
+  function placeAt(cx, cy) {
+    const r = gCanvas.getBoundingClientRect(), x = (cx - r.left) * (stage.clientWidth / r.width), y = (cy - r.top) * (stage.clientWidth / r.width);
+    let best = null, bd = 18;
+    places.forEach(p => {
+      if (!(p.facing > 0.25)) return;
+      const d = Math.hypot(x - p.sx, y - p.sy);
+      const onLabel = +p.op > 0.3 && Math.abs(x - p.sx) < p.w / 2 + 4 && y > p.sy - 34 && y < p.sy - 8;
+      if (d < bd || (onLabel && !best)) { best = p; bd = Math.min(bd, d); }
+    });
+    return best;
+  }
+  stage.addEventListener('pointerdown', e => { downAt = { x: e.clientX, y: e.clientY }; });
+  stage.addEventListener('pointerup', e => { if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 6) { const p = placeAt(e.clientX, e.clientY); if (p) selectPlace(p); } downAt = null; });
+  stage.addEventListener('pointermove', e => { if (dragging && downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) >= 6) { hover = null; stage.classList.remove('on-place'); return; } if (e.pointerType !== 'mouse') return; hover = placeAt(e.clientX, e.clientY); stage.classList.toggle('on-place', !!hover); });
+  stage.addEventListener('pointerleave', () => { hover = null; stage.classList.remove('on-place'); });
 
   let visible = false;
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }, { threshold: 0 }).observe(stage);
@@ -1430,7 +1449,7 @@ frame();
     rot.y += (tgt.y - rot.y) * k; rot.x += (tgt.x - rot.x) * k;
     globe.rotation.set(rot.x, rot.y, 0, 'XYZ');
     dotMat.uniforms.uTime.value = t; arcMats.forEach(m => m.uniforms.uT.value = reduce ? 0.5 : t);
-    places.forEach((p, i) => { const s = 1 + ((t * 0.6 + i * 0.13) % 1) * 1.5; p.ring.scale.setScalar(s); p.ring.material.opacity = (1 - (s - 1) / 1.5) * 0.7; });
+    places.forEach(p => { const act = p.on || p === hover; p.ring.visible = act; p.dot.scale.setScalar(act ? 1.35 : 1); p.el.classList.toggle('hov', p === hover && !p.on); });
     globe.updateMatrixWorld();
     const W = stage.clientWidth;
     places.forEach(p => {
